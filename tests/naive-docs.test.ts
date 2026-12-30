@@ -148,6 +148,11 @@ describe('5: backups end to end', () => {
       expect(p8).toContain(`| \`${s}\` |`);
     }
   });
+  it('skips only the public template, so an owner\'s copy with missing secrets still fails loudly', () => {
+    const conditions = read('.github/workflows/backup.yml').match(/^    if: .*$/gm);
+    expect(conditions).toEqual(["    if: github.repository != 'dylanjlennon/owncrm'"]);
+    expect(read('scripts/backup.mjs')).toContain("if (!env.SUPABASE_DB_URL) return report(false, 'SUPABASE_DB_URL is not set.')");
+  });
   it('installs age on Mac and Windows', () => {
     expect(p8).toContain('brew install age');
     expect(p8).toContain('raw.githubusercontent.com/Homebrew/install/HEAD/install.sh');

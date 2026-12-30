@@ -13,6 +13,10 @@ permissions:
   actions: read
 jobs:
   backup:
+    # The public OwnCRM template has no database, so there is nothing to back up there. Skip it, so it
+    # doesn't fail and email every night. Your own copy has a different name and always runs. If a
+    # secret is missing there, it still fails loudly on purpose.
+    if: github.repository != 'dylanjlennon/owncrm'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
